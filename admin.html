@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin - OpenListingsNZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-box">
+      <h2>Admin Access</h2>
+      <form id="loginForm">
+        <input type="password" id="adminPassword" placeholder="Enter Password (admin2026)" required>
+        <button type="submit">Login</button>
+      </form>
+      <a href="index.html" style="display:block; margin-top:1rem; color:#64748b;">Return to Home</a>
+    </div>
+  </div>
+
+  <div id="editDealerOverlay" class="login-overlay" style="display: none; z-index: 1100;">
+    <div class="login-box" style="background:#1e293b; border: 1px solid #34d399;">
+      <h2 style="color:white; margin-top:0;">Edit Dealer</h2>
+      <form id="editDealerForm">
+        <div style="margin-bottom:1rem; text-align:left;">
+          <label>Dealership Name</label>
+          <input type="text" id="editDealerName" required>
+        </div>
+        <div style="margin-bottom:1rem; text-align:left;">
+          <label>Email</label>
+          <input type="email" id="editDealerEmail" required>
+        </div>
+        <div style="margin-bottom:1rem; text-align:left;">
+          <label>Password</label>
+          <input type="text" id="editDealerPass" required>
+        </div>
+        <div style="display:flex; gap:1rem;">
+          <button type="button" onclick="closeEditModal()" class="btn-outline" style="flex:1;">Cancel</button>
+          <button type="submit" class="submit-btn" style="flex:1;">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-content" style="display:none;">
+    <header class="navbar">
+      <div class="container">
+        <span style="font-weight:700; color: white;">Admin Dashboard</span>
+        <a href="index.html" style="color:#34d399; text-decoration:none;">Exit</a>
+      </div>
+    </header>
+
+    <div class="container" style="flex-direction: column; align-items: flex-start; margin-top: 3rem; gap: 3rem;">
+      
+      <div style="background: rgba(30,41,59,0.5); width: 100%; padding: 2rem; border-radius: 12px; border: 1px solid #34d399;">
+        <h2 style="margin-top:0; color:#34d399;">Create New Dealer Account</h2>
+        <form id="createDealerForm" style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; align-items: end;">
+          <div>
+            <label>Dealership Name</label>
+            <input type="text" id="newDealerName" placeholder="e.g. North Shore Toyota" required>
+          </div>
+          <div>
+            <label>Email (Username)</label>
+            <input type="email" id="newDealerEmail" placeholder="manager@nst.co.nz" required>
+          </div>
+          <div>
+            <label>Password</label>
+            <input type="text" id="newDealerPass" value="password123" required>
+          </div>
+          <button type="submit" class="submit-btn" style="height: 48px;">Create Account</button>
+        </form>
+      </div>
+
+      <div style="width: 100%;">
+        <h2>Active Dealer Accounts</h2>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>API Key (For AutoPlay)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="dealerTableBody">
+            </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

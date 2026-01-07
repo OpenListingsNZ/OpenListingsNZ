@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Off Site Listing - OpenListingsNZ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logotransperant.png" alt="Logo" class="logo-img">
+      </a>
+      <nav>
+        <a href="browse.html">Browse</a>
+        <a href="dealers.html">For Dealers</a>
+        <a href="add.html" class="active">Post Listing</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding: 3rem 1.5rem;">
+    <h1>Post a <span>Listing</span></h1>
+    <p>Post A Listing You Have Found From Another Site.</p>
+
+    <form id="addListingForm" class="add-form">
+      <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Vehicle Details</h3>
+      
+      <div class="form-group">
+        <label>Link to Original Listing (TradeMe/FB, Ect)</label>
+        <input type="url" id="link" placeholder="https://..." required>
+      </div>
+
+      <div class="form-group">
+        <label>Main Image URL</label>
+        <input type="url" id="imageUrl" placeholder="https://image-server.com/car.jpg">
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label>Make</label>
+          <input type="text" id="make" placeholder="Toyota" required>
+        </div>
+        <div>
+          <label>Model</label>
+          <input type="text" id="model" placeholder="Corolla" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label>Year</label>
+          <input type="number" id="year" placeholder="2018" required>
+        </div>
+        <div>
+          <label>Odometer (km)</label>
+          <input type="number" id="odometer" placeholder="50000" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label>Price ($)</label>
+          <input type="number" id="price" placeholder="15000" required>
+        </div>
+        <div>
+          <label>Region</label>
+          <select id="region" required>
+            <option>Auckland</option>
+            <option>Wellington</option>
+            <option>Canterbury</option>
+            <option>Waikato</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Post Listing</button>
+    </form>
+
+    <div style="text-align:center; margin-top: 3rem; color: #94a3b8;">
+      <p>Are you a Registered Dealer with multiple vehicles?</p>
+      <a href="dealers.html" style="color: #34d399; font-weight: 600; text-decoration: none;">Login to Dealer Portal &rarr;</a>
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

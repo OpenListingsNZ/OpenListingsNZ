@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vehicle Details - OpenListingsNZ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- CUSTOM DETAIL PAGE STYLES --- */
+    
+    body {
+      background-color: #0f172a; /* Ensure dark bg matches global */
+    }
+
+    /* 1. Layout Container */
+    .detail-container {
+      max-width: 1280px; /* Matched to global container */
+      margin: 100px auto 4rem; /* Top margin accounts for fixed navbar */
+      padding: 0 1.5rem;
+    }
+
+    /* 2. Breadcrumb Area */
+    .breadcrumb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .back-link {
+      color: #94a3b8;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #34d399; }
+
+    /* 3. Main Grid Layout */
+    .listing-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px; /* Widen sidebar slightly for better proportion */
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* Left Column (Image & Specs) */
+    .gallery-container {
+      width: 100%;
+      aspect-ratio: 16 / 9; /* Enforce standard video/image ratio */
+      background: #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Specs Strip */
+    .quick-specs-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .spec-pill {
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 1rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5rem;
+      transition: transform 0.2s;
+    }
+    .spec-pill:hover { transform: translateY(-2px); background: rgba(30, 41, 59, 0.8); }
+    .spec-icon { font-size: 1.5rem; margin-bottom: 0.2rem; }
+    .spec-label { font-size: 0.75rem; text-transform: uppercase; color: #64748b; font-weight: 600; letter-spacing: 0.5px; }
+    .spec-value { color: white; font-weight: 600; font-size: 1rem; }
+
+    /* Description Box */
+    .description-section {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 2.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .description-section h3 { margin-top: 0; color: #34d399; margin-bottom: 1rem; font-size: 1.25rem; }
+    .description-text { line-height: 1.8; color: #cbd5e1; font-size: 1rem; }
+
+    /* 4. Right Sidebar (Sticky) */
+    .sidebar-card {
+      background: #1e293b;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 2rem;
+      position: sticky;
+      top: 110px; /* Clears the navbar comfortably */
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .price-label { font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+    .price-tag { font-size: 3rem; font-weight: 800; color: white; margin: 0.2rem 0 1.5rem; line-height: 1; letter-spacing: -1px; }
+
+    /* Centered Button Fix */
+    .action-btn-large {
+      display: flex; /* Critical for centering */
+      justify-content: center; /* Horiz Center */
+      align-items: center; /* Vert Center */
+      gap: 0.8rem;
+      width: 100%;
+      background: #34d399;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box; /* Ensures padding doesn't affect width */
+    }
+    .action-btn-large:hover {
+      background: #2dd4bf;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(52, 211, 153, 0.3);
+    }
+
+    /* Seller Info */
+    .seller-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Header Typography */
+    .vehicle-title-desktop h1 { font-size: 2.5rem; margin: 0.5rem 0; line-height: 1.1; letter-spacing: -0.02em; }
+    .badge-row { display: flex; gap: 0.6rem; margin-bottom: 0.8rem; }
+    .badge { font-size: 0.75rem; text-transform: uppercase; font-weight: 700; padding: 6px 12px; border-radius: 6px; letter-spacing: 0.05em; }
+    .badge-green { background: rgba(52, 211, 153, 0.1); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.2); }
+    .badge-gray { background: rgba(255, 255, 255, 0.1); color: #cbd5e1; }
+
+    /* Mobile Handling */
+    .vehicle-header-mobile { display: none; }
+    @media (max-width: 1024px) {
+      .listing-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .sidebar-card { position: static; margin-top: 0; }
+      .quick-specs-strip { grid-template-columns: repeat(2, 1fr); }
+      .vehicle-title-desktop { display: none; }
+      .vehicle-header-mobile { display: block; margin-bottom: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logotransperant.png" alt="OpenListingsNZ" class="logo-img">
+      </a>
+      <nav>
+        <a href="browse.html" class="active">Browse</a>
+        <a href="dealers.html">For Dealers</a>
+        <a href="add.html">Post Listing</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="detail-container fade-in-up">
+    
+    <div class="breadcrumb-row">
+      <a href="browse.html" class="back-link">
+        <span>&larr;</span> Back to Results
+      </a>
+      <span style="color:#64748b; font-size:0.9rem; font-family:monospace;" id="detailId">ID: #---</span>
+    </div>
+
+    <div class="vehicle-header-mobile">
+      <div class="badge-row">
+        <span class="badge badge-green">Used Vehicle</span>
+        <span class="badge badge-gray" id="mobileYear">---</span>
+      </div>
+      <h1 id="mobileTitle">Loading...</h1>
+      <p style="color:#94a3b8;" id="mobileSubtitle">...</p>
+    </div>
+
+    <div class="listing-layout">
+      
+      <div class="main-content">
+        <div class="vehicle-title-desktop">
+          <div class="badge-row">
+            <span class="badge badge-green">Available Now</span>
+            <span class="badge badge-gray" id="desktopYear">---</span>
+          </div>
+          <h1 id="detailTitle">Loading Vehicle...</h1>
+          <p id="detailSubtitle" style="color:#94a3b8; font-size:1.1rem; margin-bottom:1.5rem;">...</p>
+        </div>
+
+        <div class="gallery-container">
+          <img id="detailImg" src="" alt="Vehicle Image" class="gallery-img">
+        </div>
+
+        <div class="quick-specs-strip">
+          <div class="spec-pill">
+            <span class="spec-icon">⏲️</span>
+            <span class="spec-label">Odometer</span>
+            <span class="spec-value" id="detailOdo">---</span>
+          </div>
+          <div class="spec-pill">
+            <span class="spec-icon">⛽</span>
+            <span class="spec-label">Fuel Type</span>
+            <span class="spec-value" id="detailFuel">Petrol</span>
+          </div>
+          <div class="spec-pill">
+            <span class="spec-icon">🕹️</span>
+            <span class="spec-label">Transmission</span>
+            <span class="spec-value" id="detailTrans">Automatic</span>
+          </div>
+          <div class="spec-pill">
+            <span class="spec-icon">🚗</span>
+            <span class="spec-label">Body Style</span>
+            <span class="spec-value" id="detailBody">Sedan/SUV</span>
+          </div>
+        </div>
+
+        <div class="description-section">
+          <h3>Vehicle Description</h3>
+          <p id="detailDescription" class="description-text">
+            No description provided.
+          </p>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="price-label">Cash Price</div>
+        <div class="price-tag" id="detailPrice">$---</div>
+        
+        <a href="#" id="externalLink" target="_blank" class="action-btn-large">
+          View Original Listing <span>↗</span>
+        </a>
+        
+        <p style="text-align:center; font-size:0.85rem; color:#64748b; margin-top:1rem; line-height:1.4;">
+          You will be redirected to the seller's original listing (TradeMe, Facebook, or Dealer Site).
+        </p>
+
+        <div class="seller-info">
+          <div style="width:48px; height:48px; background:#334155; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem;">
+            👤
+          </div>
+          <div>
+            <div style="font-size:0.8rem; color:#94a3b8;">Listed by</div>
+            <strong style="color:white; font-size:1.1rem; display:block;" id="detailDealer">Private Seller</strong>
+            <div style="font-size:0.8rem; color:#34d399; margin-top:2px;">Verified Account</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Helper to sync Mobile/Desktop headers since script.js targets IDs generically
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const title = document.getElementById('detailTitle').innerText;
+        const sub = document.getElementById('detailSubtitle').innerText;
+        const year = title.split(' ')[0] || '---';
+        
+        document.getElementById('mobileTitle').innerText = title;
+        document.getElementById('mobileSubtitle').innerText = sub;
+        document.getElementById('desktopYear').innerText = year;
+        document.getElementById('mobileYear').innerText = year;
+      }, 150); 
+    });
+  </script>
+</body>
+</html>

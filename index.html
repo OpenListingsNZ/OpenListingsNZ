@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>OpenListingsNZ – The Home of NZ Vehicle Listings</title>
+  <meta name="description" content="Aggregated vehicle listings from across New Zealand. One search, all results." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Inline styles for new homepage sections to avoid editing styles.css immediately */
+    .feature-card {
+      background: rgba(30, 41, 59, 0.4);
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: transform 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      background: rgba(30, 41, 59, 0.7);
+      border-color: #34d399;
+    }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #34d399;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logotransperant.png" alt="OpenListingsNZ" class="logo-img">
+      </a>
+      <nav>
+        <a href="browse.html">Browse</a> 
+        <a href="dealers.html">For Dealers</a>
+        <a href="add.html">Post Listing</a>      
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <a href="index.html">
+      <img src="assets/logotransperant.png" alt="OpenListingsNZ" style="height: 140px; margin-bottom: 2rem;">
+    </a>
+
+    <h1>
+      All NZ Vehicle Listings.<br>
+      <span>One Search.</span>
+    </h1>
+
+    <p>
+      Find the best deals from Trade Me, Facebook Marketplace, Dealerships, and Private Sellers—all in one place.
+    </p>
+
+    <div class="search-box">
+      <div class="filter-grid" style="grid-template-columns: 2fr 1fr;">
+        <input type="text" id="searchInput" placeholder="Search cars, bikes, vans (e.g. Ford Ranger)...">
+        <select id="regionSelect">
+          <option value="">All Regions</option>
+          <option>Auckland</option>
+          <option>Wellington</option>
+          <option>Canterbury</option>
+          <option>Waikato</option>
+          <option>Otago</option>
+        </select>
+      </div>
+      <button id="searchBtn">Search 15,000+ Listings</button>
+    </div>
+  </section>
+
+  <section style="padding: 4rem 0;">
+    <div class="container" style="display: block;">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: white;">Why <span style="color:#34d399">OpenListings?</span></h2>
+        <p style="color: #94a3b8; max-width: 600px; margin: auto;">We aggregate listings from every corner of the New Zealand internet so you stop opening 20 different tabs.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3 style="color: white; margin-top: 0;">Smart Aggregation</h3>
+          <p style="color: #cbd5e1; line-height: 1.6;">
+            Our engine scans major marketplaces and dealership websites daily. If it's for sale in NZ, you'll find it here.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💸</div>
+          <h3 style="color: white; margin-top: 0;">100% Free to List</h3>
+          <p style="color: #cbd5e1; line-height: 1.6;">
+            Selling your personal car? Post it directly on OpenListings for free and reach thousands of buyers instantly.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3 style="color: white; margin-top: 0;">Verified Dealers</h3>
+          <p style="color: #cbd5e1; line-height: 1.6;">
+            We partner with registered motor vehicle traders to bring you safe, reliable stock with clear pricing history.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section style="background: linear-gradient(to right, rgba(15, 23, 42, 0), rgba(52, 211, 153, 0.05), rgba(15, 23, 42, 0)); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 5rem 0;">
+    <div class="container" style="align-items: center; gap: 3rem;">
+      <div style="flex: 1;">
+        <span style="color: #34d399; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;">For Dealerships</span>
+        <h2 style="font-size: 3rem; margin: 0.5rem 0 1.5rem; line-height: 1.1; color: white;">Automate your inventory management.</h2>
+        <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">
+          Stop manually uploading cars. OpenListings integrates directly with <strong>AutoPlay</strong>, <strong>Motorcentral</strong>, and custom DMS providers. Push your stock once, and we handle the rest.
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="dealers.html" style="background: #34d399; color: #0f172a; padding: 1rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; transition: transform 0.2s;">
+            Dealer Portal Login
+          </a>
+          <a href="contact.html" style="background: transparent; color: white; border: 1px solid rgba(255,255,255,0.2); padding: 1rem 2rem; border-radius: 8px; font-weight: 600; text-decoration: none;">
+            Request API Key
+          </a>
+        </div>
+      </div>
+      
+      <div style="flex: 1; background: #1e293b; border-radius: 12px; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
+        <code style="display: block; color: #94a3b8; font-family: monospace; margin-bottom: 1rem;">// Example DMS Push Payload</code>
+        <pre style="color: #e2e8f0; font-family: monospace; font-size: 0.9rem; overflow-x: auto;">
+{
+  "dealer_id": "API_KEY_8821",
+  "action": "SYNC_INVENTORY",
+  "vehicles": [
+    {
+      "make": "Toyota",
+      "model": "Hilux",
+      "year": 2023,
+      "price": 45990
+    }
+  ]
+}
+        </pre>
+        <div style="margin-top: 1rem; text-align: right;">
+          <span style="color: #34d399; font-size: 0.9rem;">● API Status: Online</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 4rem; padding-top: 2rem; color: #64748b; font-size: 0.9rem;">
+      <p>© 2026 OpenListingsNZ</p>
+      <div>
+        <a href="#" style="color:#64748b; text-decoration: none; margin-left: 1rem;">Privacy</a>
+        <a href="#" style="color:#64748b; text-decoration: none; margin-left: 1rem;">Terms</a>
+        <a href="contact.html" style="color:#64748b; text-decoration: none; margin-left: 1rem;">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

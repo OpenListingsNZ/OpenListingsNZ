@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dealer Portal - OpenListingsNZ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="dealerLoginOverlay" class="login-overlay">
+    <div class="login-box">
+      <img src="assets/logotransperant.png" alt="Logo" style="height: 40px; margin-bottom: 1rem;">
+      <h2>Dealer Portal</h2>
+      <form id="dealerLoginForm">
+        <input type="email" id="dealerEmail" placeholder="Dealer Email" required>
+        <input type="password" id="dealerPass" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <div style="margin-top: 1rem; font-size: 0.85rem; color: #64748b;">
+        Default Login: <code>sales@citymotors.co.nz</code> / <code>password123</code>
+      </div>
+      <a href="index.html" style="display:block; margin-top:1.5rem; color:#34d399; text-decoration:none;">&larr; Back to Home</a>
+    </div>
+  </div>
+
+  <div id="dealer-content" style="display:none;">
+    <header class="navbar">
+      <div class="container">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/logotransperant.png" alt="Logo" style="height: 30px;">
+          <span style="font-weight:700; color: #cbd5e1;">Dealer Hub</span>
+        </div>
+        <div style="display:flex; gap:1rem; align-items:center;">
+          <span id="dealerNameDisplay" style="color:white; font-weight:600;"></span>
+          <button id="dealerLogoutBtn" class="logout-link">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container" style="flex-direction: column; align-items: flex-start;">
+      
+      <div class="dashboard-grid" style="width: 100%;">
+        
+        <div class="stat-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h2 style="margin:0;">My Inventory (<span id="countDisplay">0</span>)</h2>
+            <button onclick="document.getElementById('dmsFileInput').click()" style="background:#34d399; color:#0f172a; border:none; padding:0.5rem 1rem; border-radius:6px; font-weight:700; cursor:pointer;">+ Import DMS File</button>
+            <input type="file" id="dmsFileInput" accept=".json" hidden>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Price</th>
+                <th>Odometer</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody">
+              </tbody>
+          </table>
+        </div>
+
+        <div class="stat-card">
+          <h3 style="color:#34d399; margin-top:0;">🤖 Automatic DMS Push Integration</h3>
+          <p style="color:#94a3b8; font-size:0.9rem; margin-bottom: 1rem;">
+            Use these details to configure <strong>AutoPlay</strong>, <strong>Motorcentral</strong>, or your custom DMS to automatically push stock to OpenListingsNZ.
+          </p>
+          
+          <div style="background:#0f172a; padding:1rem; border-radius:8px; font-family:monospace; color:#e2e8f0; margin-bottom:1rem;">
+            <div><strong>Endpoint:</strong> https://api.openListings.nz/v1/ingest</div>
+            <div><strong>Method:</strong> POST</div>
+            <div><strong>API Key:</strong> <span id="apiKeyDisplay" style="color:#34d399;">Loading...</span></div>
+          </div>
+
+          <p style="font-size:0.9rem; color:#94a3b8; margin-bottom:0.5rem;"><strong>Required JSON Payload Structure:</strong></p>
+          <div class="code-block" style="font-size:0.8rem; max-height:200px; overflow-y:auto;">
+<pre>{
+  "dealer_id": "YOUR_API_KEY",
+  "vehicles": [
+    {
+      "vin": "7ATOC123...", 
+      "stockNumber": "STK99",
+      "make": "Toyota",
+      "model": "Hilux",
+      "year": 2022,
+      "price": 45990,
+      "odometer": 12000,
+      "images": ["https://...jpg"],
+      "description": "..."
+    }
+  ]
+}</pre>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
